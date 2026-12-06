@@ -79,7 +79,7 @@ const EXTENDED_TEAM: TeamMember[] = [
     id: 't8',
     name: 'Prachi Kumari',
     role: 'DESIGN HEAD',
-    imageUrl: '/UNKNOWN PIC.jpeg',
+    imageUrl: '/Prachi kumari.jpeg',
     linkedin: 'https://www.linkedin.com/in/prachi-kumari-0312b1342?utm_source=share_via&utm_content=profile&utm_medium=member_androidprachi_cse24@delhitechnicalcampus.ac.in',
     email: 'mailto:prachicse_24@delhitechnicalcampus.ac.in'
   },
