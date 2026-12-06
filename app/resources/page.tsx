@@ -2,6 +2,7 @@
 // Matches exact video design: "Curated resources to power your tech journey" header with 3D vertical cards & Supabase PDF paper downloads.
 
 import ScrollReveal from '@/components/ScrollReveal';
+import ResearchPapersSection from '@/components/ResearchPapersSection';
 import { createClient } from '@/lib/supabase/server';
 import { Paper } from '@/lib/supabase/types';
 
@@ -12,6 +13,57 @@ export const metadata = {
 
 // Force dynamic rendering for Supabase paper downloads query
 export const dynamic = 'force-dynamic';
+
+const STATIC_PAPERS: Paper[] = [
+  {
+    id: 'static-paper-1',
+    title: 'AI In Class Activity Exploring Hash Function Quality',
+    month: 'Research Paper',
+    file_url: encodeURI('/AI In Class Activity Exploring Hash Funtion Quality.pdf'),
+  },
+  {
+    id: 'static-paper-2',
+    title: 'Enhancing Technical Knowledge Retrieval Through Hybrid',
+    month: 'Research Paper',
+    file_url: encodeURI('/Enhancing Technical Knowledge Retrieval Through Hybrid.pdf'),
+  },
+  {
+    id: 'static-paper-3',
+    title: 'Evolution of Collective Behavior from Individually Optimized Chemotactic Agents',
+    month: 'Research Paper',
+    file_url: encodeURI('/Evolution of collective behavior from individually optimized chemotactic agents-1.pdf'),
+  },
+  {
+    id: 'static-paper-4',
+    title: 'Evolutionary Generation of Visual Motion',
+    month: 'Research Paper',
+    file_url: encodeURI('/Evolutionary Generation of Visual Motion.pdf'),
+  },
+  {
+    id: 'static-paper-5',
+    title: 'Generating Suggestive Limitations from Research Articles Using LLM and Graph-Based Approach',
+    month: 'Research Paper',
+    file_url: encodeURI('/Generating Suggestive Limitations from Research Articles Using LLM and Graph-Based Approach.pdf'),
+  },
+  {
+    id: 'static-paper-6',
+    title: 'Language Models in the Loop',
+    month: 'Research Paper',
+    file_url: encodeURI('/Language models in the loop.pdf'),
+  },
+  {
+    id: 'static-paper-7',
+    title: 'Stacking Dollars like a Wizard in Disguise: On the Production Culture of Ad Monetization for Hyper Casual Games',
+    month: 'Research Paper',
+    file_url: encodeURI('/Stacking Dollars like a Wizard in Disguise. On the Production Culture of Ad Monetization for Hyper Casual Games.pdf'),
+  },
+  {
+    id: 'static-paper-8',
+    title: 'The Necessity of Machine Learning Theory in Mitigating AI Risk',
+    month: 'Research Paper',
+    file_url: encodeURI('/The Necessity of machine learnng theory in mitigating AI Risk.pdf'),
+  },
+];
 
 export default async function ResourcesPage() {
   let dbPapers: Paper[] = [];
@@ -24,6 +76,8 @@ export default async function ResourcesPage() {
   } catch (err) {
     console.error('Error querying research papers:', err);
   }
+
+  const papers: Paper[] = [...dbPapers, ...STATIC_PAPERS];
 
   return (
     <div className="resources-page space-y-16 py-6">
@@ -135,31 +189,7 @@ export default async function ResourcesPage() {
           </span>
         </div>
 
-        {dbPapers.length === 0 ? (
-          <div className="p-8 rounded-2xl bg-black/40 border border-white/10 text-center text-sm text-white/60">
-            No custom research papers uploaded yet. Administrators can upload PDFs directly at <code className="text-[#2fe1ff]">/admin</code>.
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {dbPapers.map((paper) => (
-              <div key={paper.id} className="p-5 rounded-2xl bg-black/60 border border-white/15 flex items-center justify-between gap-4">
-                <div>
-                  <span className="text-xs font-bold text-[#2fe1ff] block mb-1">{paper.month}</span>
-                  <h4 className="text-base font-bold text-white mb-1">{paper.title}</h4>
-                  <span className="text-xs text-white/50">PDF Document</span>
-                </div>
-                <a
-                  href={paper.file_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="px-4 py-2 text-xs font-bold rounded-lg bg-[#1090ff] hover:bg-[#0c65d3] text-white transition-colors shrink-0"
-                >
-                  Download PDF
-                </a>
-              </div>
-            ))}
-          </div>
-        )}
+        <ResearchPapersSection papers={papers} />
       </ScrollReveal>
 
     </div>

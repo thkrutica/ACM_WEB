@@ -14,6 +14,8 @@ export interface LeaderProfile {
   imageUrl: string;
   objectPosition?: string;
   imageScale?: number;
+  linkedin?: string;
+  email?: string;
 }
 
 const LEADERS: LeaderProfile[] = [
@@ -24,6 +26,8 @@ const LEADERS: LeaderProfile[] = [
     quote: "I’m not saying I run the chapter… I’m just saying things happen when I’m around.",
     // IMAGE LOCATION: Replace this photo URL with the Chairperson portrait
     imageUrl: '/ISHAN.jpeg',
+    linkedin: 'https://www.linkedin.com/in/ishanjain1901/',
+    email: 'mailto:ishan19012005@gmail.com',
   },
   {
     id: 'leader-2',
@@ -33,6 +37,8 @@ const LEADERS: LeaderProfile[] = [
     // IMAGE LOCATION: Replace this photo URL with the Vice Chairperson portrait
     imageUrl: '/Dev.png',
     objectPosition: '25% 50%',
+    linkedin: 'https://www.linkedin.com/in/dev-verma-9b5510324?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+    email: 'mailto:Dev.Sterling@outlook.com',
   },
   {
     id: 'leader-3',
@@ -40,7 +46,9 @@ const LEADERS: LeaderProfile[] = [
     role: 'SECRETARY',
     quote: "Demystifying tech and creating space for everyone to build real projects.",
     // IMAGE LOCATION: Replace this photo URL with the Tech Lead portrait
-    imageUrl: '/Chhavi.png'
+    imageUrl: '/Chhavi.png',
+    linkedin: 'https://www.linkedin.com/in/chhaviverma0001/',
+    email: 'mailto:chhavi.verma0001@gmail.com',
   },
   {
     id: 'leader-4',
@@ -49,6 +57,8 @@ const LEADERS: LeaderProfile[] = [
     quote: "Keeping the team happy, the vibes positive, & the treasury? somewhere under control",
     // IMAGE LOCATION: Replace this photo URL with the Vice Chairperson portrait
     imageUrl: '/Kavya Dev.png',
+    linkedin: 'https://www.linkedin.com/in/kavyaa-dev-9baa46183?utm_source=share_via&utm_content=profile&utm_medium=member_ios',
+    email: 'mailto:kavyadev2005@gmail.com',
   },
   {
     id: 'leader-5',
@@ -57,6 +67,8 @@ const LEADERS: LeaderProfile[] = [
     quote: "Not just the one behind the website, but the one behind its standards.",
     // IMAGE LOCATION: Replace this photo URL with the Vice Chairperson portrait
     imageUrl: '/KRUTICA.png',
+    linkedin: 'https://www.linkedin.com/in/krutica-chauhaan-1ba5b5377?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+    email: 'mailto:kruticachauhaan1304@gmail.com',
   },
 ];
 
@@ -64,6 +76,11 @@ export default function TeamSlider() {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const currentLeader = LEADERS[currentIndex];
+  const rawLinkedin = currentLeader.linkedin?.trim();
+  const linkedinHref = rawLinkedin && rawLinkedin !== '#' ? rawLinkedin : undefined;
+  const rawEmail = currentLeader.email?.trim();
+  const emailAddress = rawEmail?.replace(/^mailto:/i, '').trim();
+  const emailHref = emailAddress ? `mailto:${emailAddress}` : undefined;
 
   const handlePrev = () => {
     setCurrentIndex((prev) => (prev === 0 ? LEADERS.length - 1 : prev - 1));
@@ -79,7 +96,7 @@ export default function TeamSlider() {
       <div className="absolute inset-0 -z-20 opacity-10 bg-[radial-gradient(#1090ff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
 
       {/* Diagonal Accent Background Slice */}
-      <div className="team-diagonal-accent hidden md:block -z-10"></div>
+      <div className="team-diagonal-accent hidden md:block -z-10 pointer-events-none"></div>
 
       {/* Slide Content Layout */}
       <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
@@ -100,10 +117,28 @@ export default function TeamSlider() {
           </blockquote>
 
           {/* Social icons */}
-          <div className="flex items-center gap-3 pt-3 text-sm">
-            <a href="#" className="px-4 py-1.5 rounded-full bg-[#1090ff]/10 border border-[#1090ff]/30 text-[#1090ff] font-semibold hover:bg-[#1090ff] hover:text-white transition-colors">LinkedIn</a>
-            <a href="#" className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/70 font-semibold hover:bg-white hover:text-black transition-colors">Email</a>
-          </div>
+          {(linkedinHref || emailHref) && (
+            <div className="flex items-center gap-3 pt-3 text-sm">
+              {linkedinHref && (
+                <a
+                  href={linkedinHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-1.5 rounded-full bg-[#1090ff]/10 border border-[#1090ff]/30 text-[#1090ff] font-semibold hover:bg-[#1090ff] hover:text-white transition-colors"
+                >
+                  LinkedIn
+                </a>
+              )}
+              {emailHref && (
+                <a
+                  href={emailHref}
+                  className="px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-white/70 font-semibold hover:bg-white hover:text-black transition-colors"
+                >
+                  Email
+                </a>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Right Photo Column */}
