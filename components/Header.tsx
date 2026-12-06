@@ -20,7 +20,7 @@ export default function Header() {
   return (
     <header className="w-full max-w-[1440px] mx-auto px-6 md:px-10 py-6 flex items-center justify-between z-50 relative">
 
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[150px] bg-cyan-600/10 blur-[100px] pointer-events-none z-[-1]"></div>
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[500px] h-[150px] bg-cyan-600/10 blur-[60px] pointer-events-none z-[-1]"></div>
 
       <div className="flex-1 flex justify-start items-center relative z-20">
         <Link href="/" className="flex items-center gap-4 group min-w-max" aria-label="ACM Delhi Technical Campus home">
@@ -33,9 +33,7 @@ export default function Header() {
       </div>
 
       <div className="hidden md:flex flex-none justify-center relative z-20">
-        <nav className="relative flex items-center gap-1 bg-gradient-to-b from-white/[0.08] to-black/30 backdrop-blur-3xl border border-white/10 border-t-white/30 rounded-full px-5 py-2.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_20px_40px_rgba(0,0,0,0.6)] overflow-hidden group">
-          
-          <div className="absolute inset-y-0 -left-[150%] w-[150%] bg-gradient-to-r from-transparent via-white/10 to-transparent animate-[shimmer_4s_infinite] pointer-events-none"></div>
+        <nav className="relative flex items-center gap-1 bg-gradient-to-b from-white/[0.08] to-black/30 backdrop-blur-md border border-white/10 border-t-white/30 rounded-full px-5 py-2.5 shadow-[inset_0_1px_1px_rgba(255,255,255,0.3),0_20px_40px_rgba(0,0,0,0.6)] overflow-hidden group">
 
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
@@ -62,7 +60,7 @@ export default function Header() {
       <div className="flex-1 flex justify-end items-center relative z-20">
         <Link
           href="/contact"
-          className="group relative flex items-center justify-center px-8 py-2.5 rounded-full bg-gradient-to-b from-[#183c70]/90 to-[#0e2547]/90 backdrop-blur-xl border border-white/15 border-t-white/40 shadow-[inset_0_1px_2px_rgba(255,255,255,0.4),0_10px_25px_rgba(0,0,0,0.5)] transition-all duration-300 hover:scale-105 hover:from-[#1d4886]/90 hover:to-[#122e57]/90 hover:border-t-white/60 hover:shadow-[0_0_20px_rgba(30,90,170,0.4)] overflow-hidden"
+          className="group relative flex items-center justify-center px-8 py-2.5 rounded-full bg-gradient-to-b from-[#183c70]/90 to-[#0e2547]/90 backdrop-blur-md border border-white/15 border-t-white/40 shadow-[inset_0_1px_2px_rgba(255,255,255,0.4),0_10px_25px_rgba(0,0,0,0.5)] transition-all duration-300 hover:scale-105 hover:from-[#1d4886]/90 hover:to-[#122e57]/90 hover:border-t-white/60 hover:shadow-[0_0_20px_rgba(30,90,170,0.4)] overflow-hidden"
         >
           <div className="absolute inset-y-0 -left-[150%] w-[150%] bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:translate-x-[200%] transition-transform duration-[1200ms] ease-in-out pointer-events-none"></div>
           <span className="relative z-10 text-white font-bold tracking-widest text-[12px] uppercase drop-shadow">Join Us</span>

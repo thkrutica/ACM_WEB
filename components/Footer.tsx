@@ -16,9 +16,10 @@ export default function Footer() {
         {/* COLUMN 1: Logo & Chapter Overview Paragraph */}
         <div className="md:col-span-5 space-y-4 flex flex-col items-start text-left">
           <div className="flex items-center justify-start gap-3">
-            {/* Logo Mark Graphic */}
-            <div className="relative w-9 h-9 rotate-45 border-2 border-[#2fe1ff] shadow-[0_0_15px_rgba(47,225,255,0.4)] flex items-center justify-center">
-              <div className="w-5 h-5 border-2 border-[#1090ff]"></div>
+            {/* ACM Logo */}
+            {/* Light tile so the dark-blue "acm" lettering stays readable on the dark footer */}
+            <div className="shrink-0 w-20 h-20 rounded-2xl bg-white p-1.5 shadow-lg shadow-black/40">
+              <img src="/ACM.png" alt="ACM Delhi Technical Campus Student Chapter logo" className="w-full h-full object-contain" />
             </div>
             {/* Brand Title */}
             <div className="text-left">

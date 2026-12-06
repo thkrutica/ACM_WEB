@@ -3,10 +3,11 @@
 
 import Link from 'next/link';
 import ScrollReveal from '@/components/ScrollReveal';
-import EventCarousel from '@/components/EventCarousel';
+import EventCarousel, { DEFAULT_POSTERS, PosterItem } from '@/components/EventCarousel';
 import NewsletterForm from '@/components/NewsletterForm';
-import { createClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
 import { EventItem } from '@/lib/supabase/types';
+import { getLatestResources } from '@/lib/resources';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
@@ -15,14 +16,26 @@ export const metadata: Metadata = {
   },
 };
 
-// Force dynamic rendering to query live events from Supabase on request
-export const dynamic = 'force-dynamic';
+// Cache this page and refresh it in the background every 60 seconds (much faster than force-dynamic)
+export const revalidate = 60;
+
+// Background colours for the PDF covers of uploaded papers
+const COVER_GRADIENTS = [
+  'from-[#0b3a7a] to-[#06142e]',
+  'from-[#0e5d73] to-[#061c26]',
+  'from-[#3b2a85] to-[#120b2e]',
+  'from-[#7a2b4a] to-[#2a0e1a]',
+];
 
 export default async function HomePage() {
+  // Latest 4 resources (same source as the Resources page)
+  const latestResources = await getLatestResources(4);
+
   // Query Supabase for dynamic chapter events (with fallback)
   let events: EventItem[] = [];
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
+    if (!supabase) throw new Error('Supabase env vars missing');
     const { data } = await supabase.from('events').select('*').order('created_at', { ascending: false }).limit(6);
     if (data && data.length > 0) {
       events = data;
@@ -30,6 +43,19 @@ export default async function HomePage() {
   } catch (err) {
     console.error('Error querying homepage events:', err);
   }
+
+  const carouselItems: PosterItem[] =
+    events.length > 0
+      ? [
+          ...events.map((evt) => ({
+            id: evt.id,
+            title: evt.title,
+            tag: evt.date,
+            imageUrl: evt.image_url || '/ACM_GENESIS_EVENT.jpeg',
+          })),
+          ...DEFAULT_POSTERS,
+        ]
+      : DEFAULT_POSTERS;
 
   return (
     <div className="home-page max-w-7xl mx-auto space-y-24 py-8 px-4 md:px-8">
@@ -40,15 +66,15 @@ export default async function HomePage() {
          Aligned in a 12-column grid: 7 cols copy, 5 cols visual
          =================================================================== */}
       <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center pt-4 pb-8">
-        
+
         {/* Left Column: Hero Copy & Actions */}
         <div className="lg:col-span-7 space-y-6">
           <p className="section-kicker">INSPIRING THE FUTURE OF COMPUTING AT</p>
-          
+
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.05] tracking-tight">
             ACM DELHI TECHNICAL CAMPUS
           </h1>
-          
+
           <p className="text-base text-white/80 leading-relaxed max-w-2xl">
             DTC ACM Student Chapter believes in providing a <span className="text-[#2fe1ff] font-semibold underline decoration-[#1090ff]">healthy environment</span> where creativity and imagination can flourish. Through collaboration and engagement in a plethora of technical activities and projects, we envision to build a community of like-minded people who love to code, collaborate and have fun!
           </p>
@@ -82,7 +108,7 @@ export default async function HomePage() {
           <div className="relative w-full max-w-[420px] aspect-square flex items-center justify-center">
             {/* Glowing Backdrop Aura */}
             <div className="absolute inset-0 bg-gradient-to-r from-[#8d42ff]/30 to-[#ff4fd8]/30 blur-3xl rounded-full"></div>
-            
+
             {/* IMAGE LOCATION: Replace VR headset illustration URL below */}
             <img
               src="https://images.unsplash.com/photo-1592478411213-6153e4ebc07d?auto=format&fit=crop&w=800&q=80"
@@ -100,7 +126,7 @@ export default async function HomePage() {
          Aligned in a 12-column grid: 7 cols copy & list, 5 cols group image
          =================================================================== */}
       <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center py-6">
-        
+
         {/* Left Copy & Bullet List */}
         <div className="lg:col-span-7 space-y-6">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white leading-tight">
@@ -172,7 +198,7 @@ export default async function HomePage() {
 
         {/* 5-Column Photo Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          
+
           <div className="rounded-xl overflow-hidden border border-white/15 shadow-lg h-52 group">
             {/* IMAGE LOCATION: Replace team member photo 1 */}
             <img
@@ -244,26 +270,26 @@ export default async function HomePage() {
         </div>
 
         {/* 3D Poster Carousel */}
-        <EventCarousel />
+        <EventCarousel items={carouselItems} />
       </ScrollReveal>
 
       {/* ===================================================================
          SECTION 5: AWARDS AND ACHIEVEMENTS
          Centered grid backdrop box
          =================================================================== */}
-      <ScrollReveal className="py-6">
+      {/*<ScrollReveal className="py-6">
         <div className="max-w-5xl mx-auto p-8 md:p-12 rounded-3xl bg-black/60 border border-white/15 relative overflow-hidden text-center shadow-2xl">
           <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#1090ff_1px,transparent_1px)] [background-size:16px_16px]"></div>
-          
+
           <h2 className="text-2xl md:text-4xl font-extrabold text-white uppercase tracking-wider mb-4 relative z-10">
             AWARDS AND ACHIEVEMENTS
           </h2>
-          
+
           <p className="text-sm md:text-base text-white/70 max-w-2xl mx-auto relative z-10 leading-relaxed">
             Recognized by ACM India for outstanding chapter activities, student engagement, and technical excellence across national hackathons and symposiums.
           </p>
         </div>
-      </ScrollReveal>
+      </ScrollReveal>*/}
 
       {/* ===================================================================
          SECTION 6: MEET OUR PRESIDENT
@@ -271,13 +297,13 @@ export default async function HomePage() {
          =================================================================== */}
       <ScrollReveal className="py-6">
         <div className="max-w-4xl mx-auto p-8 md:p-10 rounded-3xl bg-gradient-to-r from-black/80 to-[#070b14] border border-white/15 grid grid-cols-1 md:grid-cols-12 gap-8 items-center shadow-2xl">
-          
+
           {/* Left Content */}
           <div className="md:col-span-7 space-y-4">
             <h2 className="text-2xl md:text-4xl font-black text-white uppercase">
               MEET OUR <span className="text-[#1090ff]">PRESIDENT</span>
             </h2>
-            
+
             <div className="border-l-2 border-[#1090ff] pl-4 space-y-1">
               <h3 className="text-xl font-bold text-white">Ishan Jain</h3>
               <p className="text-xs font-semibold text-[#2fe1ff] uppercase tracking-wider">Chapter President</p>
@@ -321,66 +347,79 @@ export default async function HomePage() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          
-          <div className="p-4 rounded-2xl bg-black/60 border border-white/15 space-y-3 hover:border-[#1090ff] transition-colors">
-            <div className="h-40 rounded-xl overflow-hidden border border-white/10">
-              {/* IMAGE LOCATION: Replace cheat sheet resource image 1 */}
+          {latestResources.map((res, i) => {
+            const cardClass = 'block p-4 rounded-2xl bg-black/60 border border-white/15 space-y-3 hover:border-[#1090ff] transition-colors';
+            const inner = (
+              <>
+                <div className="h-40 rounded-xl overflow-hidden border border-white/10">
+                  {res.image ? (
+                    <img src={res.image} alt={res.title} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                  ) : (
+                    // Styled PDF cover for uploaded papers (they have no image)
+                    <div className={`w-full h-full flex flex-col items-center justify-center gap-2 bg-gradient-to-br ${COVER_GRADIENTS[i % COVER_GRADIENTS.length]}`}>
+                      <span className="text-4xl font-black text-white/90 tracking-widest">PDF</span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-white/70">Research Paper</span>
+                    </div>
+                  )}
+                </div>
+                <h4 className="text-base font-bold text-white line-clamp-2">{res.title}</h4>
+                <p className="text-xs text-white/60 line-clamp-2">{res.description}</p>
+              </>
+            );
+            return res.external ? (
+              <a key={res.id} href={res.href} target="_blank" rel="noopener noreferrer" className={cardClass}>{inner}</a>
+            ) : (
+              <Link key={res.id} href={res.href} className={cardClass}>{inner}</Link>
+            );
+          })}
+        </div>
+
+        <div className="text-center">
+          <Link href="/resources" className="text-sm font-bold text-[#1090ff] hover:text-[#2fe1ff] transition-colors">
+            View all resources &rarr;
+          </Link>
+        </div>
+      </ScrollReveal>
+
+      {/* ===================================================================
+         BECOME A MEMBER OF ACM
+         Group photo + membership perks list + Join ACM button
+         =================================================================== */}
+      <ScrollReveal className="py-6">
+        <div className="p-8 md:p-12 rounded-3xl bg-gradient-to-r from-black/80 to-[#050c1b] border border-white/15 grid grid-cols-1 md:grid-cols-12 gap-8 items-center shadow-2xl">
+
+          {/* Left Group Photo */}
+          <div className="md:col-span-5">
+            <div className="rounded-2xl overflow-hidden border border-white/20 shadow-xl">
+              {/* IMAGE LOCATION: Replace Member Group Photo below */}
               <img
-                src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=400&q=80"
-                alt="SQL Basics Cheat Sheet"
-                className="w-full h-full object-cover"
+                src="/IMG-20250131-WA0023.jpg"
+                alt="ACM Chapter Members Group"
+                className="w-full h-72 object-cover object-center"
               />
               {/* END IMAGE LOCATION */}
             </div>
-            <h4 className="text-base font-bold text-white">SQL Basics Cheat Sheet</h4>
-            <p className="text-xs text-white/60">Essential query cheat sheet for SQL & databases.</p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-black/60 border border-white/15 space-y-3 hover:border-[#1090ff] transition-colors">
-            <div className="h-40 rounded-xl overflow-hidden border border-white/10">
-              {/* IMAGE LOCATION: Replace cheat sheet resource image 2 */}
-              <img
-                src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=400&q=80"
-                alt="Power BI Resources"
-                className="w-full h-full object-cover"
-              />
-              {/* END IMAGE LOCATION */}
-            </div>
-            <h4 className="text-base font-bold text-white">Power BI Resources</h4>
-            <p className="text-xs text-white/60">Data modeling and dashboard guides.</p>
-          </div>
+          {/* Right Content */}
+          <div className="md:col-span-7 space-y-4">
+            <h2 className="text-2xl md:text-4xl font-black text-white uppercase">
+              BECOME A MEMBER OF ACM
+            </h2>
 
-          <div className="p-4 rounded-2xl bg-black/60 border border-white/15 space-y-3 hover:border-[#1090ff] transition-colors">
-            <div className="h-40 rounded-xl overflow-hidden border border-white/10">
-              {/* IMAGE LOCATION: Replace cheat sheet resource image 3 */}
-              <img
-                src="https://images.unsplash.com/photo-1507925921958-8a62f3d1a50d?auto=format&fit=crop&w=400&q=80"
-                alt="Six Sigma Guidance"
-                className="w-full h-full object-cover"
-              />
-              {/* END IMAGE LOCATION */}
-            </div>
-            <h4 className="text-base font-bold text-white">Six Sigma Guidance</h4>
-            <p className="text-xs text-white/60">Process improvement and quality control notes.</p>
-          </div>
+            <p className="text-xs md:text-sm text-white/80 leading-relaxed">
+              A vast network of nearly 100,000 highly dedicated student and professional peers. A full year subscription to ACM magazines and newsletters (Communications of the ACM, XRDS: Crossroads, MemberNet etc.). The option to subscribe to the full ACM Digital Library, which includes over 2 million pages of text. Become a member of computing community through one of hundreds of Professional and Student Chapters worldwide.
+            </p>
 
-          <div className="p-4 rounded-2xl bg-black/60 border border-white/15 space-y-3 hover:border-[#1090ff] transition-colors">
-            <div className="h-40 rounded-xl overflow-hidden border border-white/10">
-              {/* IMAGE LOCATION: Replace cheat sheet resource image 4 */}
-              <img
-                src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=400&q=80"
-                alt="Top 50 Excel Questions"
-                className="w-full h-full object-cover"
-              />
-              {/* END IMAGE LOCATION */}
+            <div>
+              <Link href="/contact" className="button button-primary text-sm">
+                Join ACM
+              </Link>
             </div>
-            <h4 className="text-base font-bold text-white">Top 50 Excel Questions</h4>
-            <p className="text-xs text-white/60">Interview questions for data analyst roles.</p>
           </div>
 
         </div>
       </ScrollReveal>
-
       {/* ===================================================================
          SECTION 8: SUBSCRIBE TO OUR NEWSLETTER
          Centered container with newsletter form

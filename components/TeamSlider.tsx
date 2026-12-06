@@ -3,7 +3,7 @@
 // TeamSlider component: Interactive slide-show presenting chapter leadership (Chairperson, Vice Chairperson, Leads).
 // Features diagonal accent slice background, slide transitions, leader quotes, and photo cards matching the video.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 export interface LeaderProfile {
   id: string;
@@ -74,6 +74,17 @@ const LEADERS: LeaderProfile[] = [
 
 export default function TeamSlider() {
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  // Auto-advance every 5 seconds. The timer restarts after any manual click (index changes)
+  // and pauses while the mouse is over the card.
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setTimeout(() => {
+      setCurrentIndex((prev) => (prev === LEADERS.length - 1 ? 0 : prev + 1));
+    }, 5000);
+    return () => clearTimeout(timer);
+  }, [currentIndex, isPaused]);
 
   const currentLeader = LEADERS[currentIndex];
   const rawLinkedin = currentLeader.linkedin?.trim();
@@ -91,7 +102,10 @@ export default function TeamSlider() {
   };
 
   return (
-    <div className="team-diagonal-card relative z-0 min-h-[460px] p-8 md:p-12 flex flex-col justify-between my-8 rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+    <div
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="team-diagonal-card relative z-0 min-h-[460px] p-8 md:p-12 flex flex-col justify-between my-8 rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
       {/* Grid Pattern Background - sent to bottom-most layer */}
       <div className="absolute inset-0 -z-20 opacity-10 bg-[radial-gradient(#1090ff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
 
@@ -99,7 +113,7 @@ export default function TeamSlider() {
       <div className="team-diagonal-accent hidden md:block -z-10 pointer-events-none"></div>
 
       {/* Slide Content Layout */}
-      <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      <div key={currentLeader.id} className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center animate-[teamFade_0.6s_ease-out]">
 
         {/* Left Info Column */}
         <div className="md:col-span-7 space-y-4">
@@ -176,6 +190,16 @@ export default function TeamSlider() {
         <span className="text-xs text-white/50 ml-2">
           {currentIndex + 1} of {LEADERS.length}
         </span>
+        <div className="ml-auto flex items-center gap-2">
+          {LEADERS.map((leader, i) => (
+            <button
+              key={leader.id}
+              onClick={() => setCurrentIndex(i)}
+              aria-label={`Show ${leader.name}`}
+              className={`h-2 rounded-full transition-all cursor-pointer ${i === currentIndex ? 'w-6 bg-[#1090ff]' : 'w-2 bg-white/30 hover:bg-white/60'}`}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );

@@ -239,3 +239,9 @@ img {
     padding: 0 1.2rem 0;
   }
 }
+
+/* Team slider slide-change animation */
+@keyframes teamFade {
+  from { opacity: 0; transform: translateX(24px); }
+  to { opacity: 1; transform: translateX(0); }
+}

@@ -20,7 +20,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     title: 'Engineering 101 — Peer Mentorship & Workshop Session',
     category: 'Workshops',
     // IMAGE LOCATION: Replace gallery photo 1
-    imageUrl: '/public/Engineering-101.jpeg',
+    imageUrl: '/Engineering-101.jpeg',
   },
   {
     id: 'g2',
@@ -34,7 +34,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     title: 'Industry Speaker Talk & Interactive Q&A',
     category: 'Guest Lectures',
     // IMAGE LOCATION: Replace gallery photo 3
-    imageUrl: '/Industry Speaker Talk in Auditorium.png',
+    imageUrl: '/Industry-Speaker-Talk.jpg',
   },
   {
     id: 'g4',

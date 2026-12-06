@@ -20,7 +20,7 @@ export default function AboutPage() {
       <ScrollReveal className="section text-center">
         <div className="p-8 md:p-12 rounded-3xl bg-black/60 border border-white/15 relative overflow-hidden">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            
+
             {/* Robot Illustration Left */}
             <div className="w-64 h-64 shrink-0">
               {/* IMAGE LOCATION: Replace left robot image URL below */}
@@ -63,7 +63,7 @@ export default function AboutPage() {
          =================================================================== */}
       <ScrollReveal className="section">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-          
+
           {/* Left Text */}
           <div className="md:col-span-6 space-y-4">
             <h2 className="text-3xl md:text-5xl font-black text-white uppercase">
@@ -78,13 +78,13 @@ export default function AboutPage() {
           <div className="md:col-span-6">
             <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl group cursor-pointer">
               {/* IMAGE LOCATION: Replace video thumbnail photo below */}
-             <iframe
-  className="w-full h-80 rounded-2xl"
-  src="https://www.youtube.com/embed/4-m8KYYdaWc?rel=0"
-  title="About ACM"
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-  allowFullScreen
-/>
+              <iframe
+                className="w-full h-80 rounded-2xl"
+                src="https://www.youtube.com/embed/4-m8KYYdaWc?rel=0"
+                title="About ACM"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
             </div>
           </div>
 
@@ -103,15 +103,16 @@ export default function AboutPage() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          
+
           {/* Card 1: OUR MISSION */}
           <div className="p-6 rounded-2xl bg-black/60 border border-white/15 space-y-4">
             <div className="h-40 flex items-center justify-center">
               {/* IMAGE LOCATION: Replace Mission robot graphic below */}
               <img
-                src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=80"
+                src="/Engineering-101.jpeg"
                 alt="Our Mission Graphic"
-                className="h-36 object-contain"
+                loading="lazy"
+                className="w-full h-40 object-cover object-center rounded-xl border border-white/10"
               />
               {/* END IMAGE LOCATION */}
             </div>
@@ -126,9 +127,10 @@ export default function AboutPage() {
             <div className="h-40 flex items-center justify-center">
               {/* IMAGE LOCATION: Replace Vision robot graphic below */}
               <img
-                src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=80"
+                src="/Industry-Speaker-Talk.jpg"
                 alt="Our Vision Graphic"
-                className="h-36 object-contain"
+                loading="lazy"
+                className="w-full h-40 object-cover object-center rounded-xl border border-white/10"
               />
               {/* END IMAGE LOCATION */}
             </div>
@@ -143,9 +145,10 @@ export default function AboutPage() {
             <div className="h-40 flex items-center justify-center">
               {/* IMAGE LOCATION: Replace Plan robot graphic below */}
               <img
-                src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=400&q=80"
+                src="/ACM_GENESIS_EVENT.jpeg"
                 alt="Our Plan Graphic"
-                className="h-36 object-contain"
+                loading="lazy"
+                className="w-full h-40 object-cover object-center rounded-xl border border-white/10"
               />
               {/* END IMAGE LOCATION */}
             </div>
@@ -164,13 +167,13 @@ export default function AboutPage() {
          =================================================================== */}
       <ScrollReveal className="section my-16">
         <div className="p-8 md:p-12 rounded-3xl bg-gradient-to-r from-black/80 to-[#050c1b] border border-white/15 grid grid-cols-1 md:grid-cols-12 gap-8 items-center shadow-2xl">
-          
+
           {/* Left Group Photo */}
           <div className="md:col-span-5">
             <div className="rounded-2xl overflow-hidden border border-white/20 shadow-xl">
               {/* IMAGE LOCATION: Replace Member Group Photo below */}
               <img
-                src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80"
+                src="\IMG-20250131-WA0023.jpg"
                 alt="ACM Chapter Members Group"
                 className="w-full h-72 object-cover object-center"
               />
@@ -183,7 +186,7 @@ export default function AboutPage() {
             <h2 className="text-2xl md:text-4xl font-black text-white uppercase">
               BECOME A MEMBER OF ACM
             </h2>
-            
+
             <p className="text-xs md:text-sm text-white/80 leading-relaxed">
               A vast network of nearly 100,000 highly dedicated student and professional peers. A full year subscription to ACM magazines and newsletters (Communications of the ACM, XRDS: Crossroads, MemberNet etc.). The option to subscribe to the full ACM Digital Library, which includes over 2 million pages of text. Become a member of computing community through one of hundreds of Professional and Student Chapters worldwide.
             </p>
