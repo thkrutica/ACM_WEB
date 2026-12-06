@@ -3,15 +3,15 @@
 
 import ScrollReveal from '@/components/ScrollReveal';
 import EventCarousel, { PosterItem } from '@/components/EventCarousel';
-import { createClient } from '@/lib/supabase/server';
+import { createPublicClient } from '@/lib/supabase/public';
 import { EventItem } from '@/lib/supabase/types';
 export const metadata = {
   title: 'ACM Delhi Technical Campus | Events',
   description: 'Fueling Ideas, Powering Innovation. Explore workshops, hackathons, and tech sessions at ACM DTC.',
 };
 
-// Force dynamic rendering for live Supabase events query
-export const dynamic = 'force-dynamic';
+// Cache this page and refresh it in the background every 60 seconds (much faster than force-dynamic)
+export const revalidate = 60;
 
 // Fallback events data if Supabase table is empty
 const DEFAULT_EVENT_CARDS = [
@@ -54,7 +54,8 @@ const DEFAULT_EVENT_CARDS = [
 export default async function EventsPage() {
   let dbEvents: EventItem[] = [];
   try {
-    const supabase = await createClient();
+    const supabase = createPublicClient();
+    if (!supabase) throw new Error('Supabase env vars missing');
     const { data } = await supabase.from('events').select('*').order('created_at', { ascending: false });
     if (data && data.length > 0) {
       dbEvents = data;
@@ -105,7 +106,9 @@ export default async function EventsPage() {
                 <div className="h-52 rounded-xl overflow-hidden border border-white/10 relative">
                   {/* IMAGE LOCATION: Replace event poster photo below */}
                   <img
-                    src={evt.imageUrl}
+loading="lazy"
+decoding="async"
+src={evt.imageUrl}
                     alt={evt.title}
                     className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
                   />
@@ -137,7 +140,7 @@ export default async function EventsPage() {
               {dbEvents.map((dbEvt) => (
                 <div key={dbEvt.id} className="card">
                   {dbEvt.image_url && (
-                    <img src={dbEvt.image_url} alt={dbEvt.title} className="w-full h-36 object-cover object-center rounded-xl mb-2" />
+                    <img loading="lazy" decoding="async" src={dbEvt.image_url} alt={dbEvt.title} className="w-full h-36 object-cover object-center rounded-xl mb-2" />
                   )}
                   <h4 className="font-bold text-white">{dbEvt.title}</h4>
                   <p className="text-xs text-white/70">{dbEvt.description}</p>

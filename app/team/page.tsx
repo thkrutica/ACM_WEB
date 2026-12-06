@@ -3,6 +3,8 @@
 
 import ScrollReveal from '@/components/ScrollReveal';
 import TeamSlider from '@/components/TeamSlider';
+import PreviousTeams from '@/components/PreviousTeams';
+import FacultySection from '@/components/FacultySection';
 
 export const metadata = {
   title: 'ACM Delhi Technical Campus | Team',
@@ -127,6 +129,14 @@ export default function TeamPage() {
       </ScrollReveal>
 
       {/* ===================================================================
+         FACULTY SPONSOR: fixed section shown before the student slider
+         Edit in components/FacultySection.tsx
+         =================================================================== */}
+      <ScrollReveal className="max-w-5xl mx-auto w-full px-4">
+        <FacultySection />
+      </ScrollReveal>
+
+      {/* ===================================================================
          SECTION 2: INTERACTIVE LEADERSHIP SLIDER
          Features diagonal cut photo accent, quotes, and navigation arrows matching video
          =================================================================== */}
@@ -151,26 +161,28 @@ export default function TeamPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {EXTENDED_TEAM.map((member) => (
-              <div 
-                key={member.id} 
+              <div
+                key={member.id}
                 className="group relative rounded-3xl bg-[#0a0e1a] border border-white/10 overflow-hidden hover:border-[#2fe1ff]/50 hover:shadow-[0_0_30px_rgba(47,225,255,0.15)] transition-all duration-300 flex flex-col cursor-pointer"
               >
                 {/* Image Section */}
-                <div className="relative h-64 w-full overflow-hidden bg-black">
-                  <img 
-                    src={member.imageUrl} 
-                    alt={member.name} 
-                    className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 opacity-90 group-hover:opacity-100"
+                <div className="relative h-64 w-full overflow-hidden bg-[#0a0e1a] flex items-center justify-center p-2">
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    src={member.imageUrl}
+                    alt={member.name}
+                    className="w-full h-full object-contain object-center group-hover:scale-[1.02] transition-transform duration-500"
                   />
-                  {/* Overlay Gradient for Text readability */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0a0e1a] via-[#0a0e1a]/20 to-transparent opacity-80 group-hover:opacity-100 transition-opacity duration-300"></div>
+                  {/* Subtle bottom fade into card info */}
+                  <div className="absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-[#0a0e1a] to-transparent pointer-events-none"></div>
                 </div>
 
                 {/* Info Section */}
-                <div className="p-6 pt-0 relative z-10 -mt-8">
+                <div className="p-6 pt-3 relative z-10">
                   <h4 className="text-xl font-bold text-white mb-1 group-hover:text-[#2fe1ff] transition-colors">{member.name}</h4>
                   <span className="text-xs font-bold text-[#1090ff] tracking-widest uppercase block">{member.role}</span>
-                  
+
                   {/* Hover Drawer for Social Icons */}
                   <div className="mt-4 flex gap-3 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
                     {member.linkedin && (
@@ -189,6 +201,14 @@ export default function TeamPage() {
             ))}
           </div>
         </div>
+      </ScrollReveal>
+
+      {/* ===================================================================
+         SECTION 4: PREVIOUS TEAMS (2025-26 and 2024-25 tabs)
+         Edit members in lib/teamTenures.ts
+         =================================================================== */}
+      <ScrollReveal className="max-w-6xl mx-auto w-full px-4 pb-16">
+        <PreviousTeams />
       </ScrollReveal>
 
     </div>

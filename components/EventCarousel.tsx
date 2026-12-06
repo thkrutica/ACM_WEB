@@ -12,7 +12,7 @@ export interface PosterItem {
   imageUrl: string;
 }
 
-const DEFAULT_POSTERS: PosterItem[] = [
+export const DEFAULT_POSTERS: PosterItem[] = [
   {
     id: 'p1',
     title: 'ACM GENESIS EVENT 2026',
@@ -54,30 +54,33 @@ export default function EventCarousel({ items = DEFAULT_POSTERS }: { items?: Pos
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-  const container = scrollContainerRef.current;
-
-  if (!container) return;
-
-  let animationFrame: number;
-
-  const speed = 2;
-
-  const animate = () => {
+    const container = scrollContainerRef.current;
     if (!container) return;
 
-    container.scrollLeft += speed;
+    let animationFrame = 0;
+    let isVisible = true;
+    const speed = 2; // original scroll speed
 
-    if (container.scrollLeft >= container.scrollWidth / 2) {
-  container.scrollLeft = 0;
-}
-
+    const animate = () => {
+      if (isVisible) {
+        container.scrollLeft += speed;
+        if (container.scrollLeft >= container.scrollWidth / 2) container.scrollLeft = 0;
+      }
+      animationFrame = requestAnimationFrame(animate);
+    };
     animationFrame = requestAnimationFrame(animate);
-  };
 
-  animationFrame = requestAnimationFrame(animate);
+    // Stop animating when the carousel is off-screen so it doesn't slow down the page
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+    });
+    observer.observe(container);
 
-  return () => cancelAnimationFrame(animationFrame);
-}, []);
+    return () => {
+      cancelAnimationFrame(animationFrame);
+      observer.disconnect();
+    };
+  }, []);
 
   return (
     <div className="relative my-8">
@@ -107,6 +110,8 @@ export default function EventCarousel({ items = DEFAULT_POSTERS }: { items?: Pos
             <img
   src={poster.imageUrl}
   alt={poster.title}
+  loading="lazy"
+  decoding="async"
   className="w-full h-full object-cover object-center transition-transform duration-500"
   style={{
     transform: "translateZ(40px)",

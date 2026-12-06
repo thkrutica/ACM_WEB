@@ -3,7 +3,7 @@
 // AdminPapersManager component: Uploads monthly research papers to Supabase Storage and records metadata in "papers" table.
 // Handles PDF file upload to bucket "papers" and saves title, month, file_url, uploaded_at to Supabase DB.
 
-import { useState, useEffect, FormEvent, ChangeEvent } from 'react';
+import { useState, useEffect, useRef, FormEvent, ChangeEvent } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { Paper } from '@/lib/supabase/types';
 
@@ -17,6 +17,7 @@ export default function AdminPapersManager() {
   const [title, setTitle] = useState('');
   const [month, setMonth] = useState('');
   const [file, setFile] = useState<File | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   // Fetch papers from Supabase
   const fetchPapers = async () => {
@@ -64,20 +65,19 @@ export default function AdminPapersManager() {
       const fileName = `${Date.now()}_${Math.random().toString(36).substring(2, 8)}.${fileExt}`;
       const filePath = `monthly-papers/${fileName}`;
 
-      const { data: storageData, error: storageError } = await supabase.storage
+      const { error: storageError } = await supabase.storage
         .from('papers')
         .upload(filePath, file, { cacheControl: '3600', upsert: true });
 
-      let publicUrl = '';
       if (storageError) {
-        console.warn('Storage upload error (using placeholder link if bucket uncreated):', storageError);
-        // Fallback file link if storage bucket policy is unconfigured
-        publicUrl = `https://placeholder-storage.supabase.co/papers/${fileName}`;
-      } else {
-        // Get public download URL for uploaded paper
-        const { data: urlData } = supabase.storage.from('papers').getPublicUrl(filePath);
-        publicUrl = urlData.publicUrl;
+        console.error('Storage upload error:', storageError);
+        setMessage(`Failed to upload PDF to storage: ${storageError.message}`);
+        return;
       }
+
+      // Get public download URL for uploaded paper
+      const { data: urlData } = supabase.storage.from('papers').getPublicUrl(filePath);
+      const publicUrl = urlData.publicUrl;
 
       // 2. Insert paper metadata into "papers" table
       const { error: dbError } = await supabase.from('papers').insert([
@@ -97,6 +97,9 @@ export default function AdminPapersManager() {
         setTitle('');
         setMonth('');
         setFile(null);
+        if (fileInputRef.current) {
+          fileInputRef.current.value = '';
+        }
         fetchPapers();
       }
     } catch (err: any) {
@@ -107,18 +110,29 @@ export default function AdminPapersManager() {
     }
   };
 
-  // Delete paper from DB
-  const handleDeletePaper = async (id: string) => {
+  // Delete paper from DB and clean up its Storage object if hosted in the "papers" bucket
+  const handleDeletePaper = async (paper: Paper) => {
     if (!confirm('Are you sure you want to delete this research paper entry?')) return;
 
     try {
       const supabase = createClient();
-      const { error } = await supabase.from('papers').delete().eq('id', id);
+      const { error } = await supabase.from('papers').delete().eq('id', paper.id);
       if (error) {
         alert(`Failed to delete paper: ${error.message}`);
-      } else {
-        fetchPapers();
+        return;
       }
+
+      const marker = '/storage/v1/object/public/papers/';
+      const markerIdx = paper.file_url.indexOf(marker);
+      if (markerIdx !== -1) {
+        const storagePath = decodeURIComponent(paper.file_url.slice(markerIdx + marker.length));
+        const { error: storageDeleteError } = await supabase.storage.from('papers').remove([storagePath]);
+        if (storageDeleteError) {
+          console.warn('Storage file cleanup warning:', storageDeleteError);
+        }
+      }
+
+      fetchPapers();
     } catch (err) {
       console.error('Delete paper error:', err);
     }
@@ -162,6 +176,7 @@ export default function AdminPapersManager() {
           <div>
             <label className="block text-xs font-semibold text-white/80 mb-1">PDF File *</label>
             <input
+              ref={fileInputRef}
               type="file"
               accept=".pdf"
               onChange={handleFileChange}
@@ -219,7 +234,7 @@ export default function AdminPapersManager() {
                     </td>
                     <td className="p-3 text-right">
                       <button
-                        onClick={() => handleDeletePaper(p.id)}
+                        onClick={() => handleDeletePaper(p)}
                         className="px-3 py-1 text-xs font-bold bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 rounded border border-rose-500/30 transition-colors cursor-pointer"
                       >
                         Delete

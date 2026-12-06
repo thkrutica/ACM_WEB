@@ -29,8 +29,9 @@ export default function AdminDashboardPage() {
         if (session && session.user) {
           setUserEmail(session.user.email || 'Admin');
         } else {
-          // If no session found, redirect to admin login
-          setUserEmail('Demo Admin');
+          // No session: send to login (proxy.ts already blocks this, this is a backup)
+          router.replace('/admin/login');
+          return;
         }
       } catch (err) {
         console.error('Auth check error:', err);
@@ -72,7 +73,8 @@ export default function AdminDashboardPage() {
     try {
       const supabase = createClient();
       await supabase.auth.signOut();
-      router.push('/admin/login');
+      router.replace('/admin/login');
+      router.refresh();
     } catch (err) {
       console.error('Logout error:', err);
     }
@@ -95,12 +97,6 @@ export default function AdminDashboardPage() {
         </div>
 
         <div className="flex items-center gap-3">
-          <button
-            onClick={() => router.push('/admin/login')}
-            className="px-3 py-1.5 text-xs font-bold rounded-lg border border-white/20 hover:bg-white/10 text-white transition-colors"
-          >
-            Login Screen
-          </button>
           <button
             onClick={handleLogout}
             className="px-4 py-1.5 text-xs font-bold rounded-lg bg-rose-600 hover:bg-rose-700 text-white transition-colors cursor-pointer"
