@@ -18,7 +18,7 @@ const DEFAULT_POSTERS: PosterItem[] = [
     title: 'ACM GENESIS EVENT 2026',
     tag: 'GENESIS',
     // IMAGE LOCATION: Change image URL below to swap this poster artwork
-    imageUrl: "ACM GENESIS EVENT.jpeg", // IMAGE LOCATION: Change event poster image URL 1
+    imageUrl: "/ACM GENESIS EVENT.jpeg", // IMAGE LOCATION: Change event poster image URL 1
   },
   {
     id: 'p2',
