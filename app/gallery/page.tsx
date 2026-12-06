@@ -20,7 +20,7 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     title: 'Engineering 101 — Peer Mentorship & Workshop Session',
     category: 'Workshops',
     // IMAGE LOCATION: Replace gallery photo 1
-    imageUrl: '/Engineering-101.jpeg',
+    imageUrl: '/public/Engineering-101.jpeg',
   },
   {
     id: 'g2',
