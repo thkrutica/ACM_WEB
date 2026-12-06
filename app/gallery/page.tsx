@@ -20,21 +20,21 @@ const GALLERY_PHOTOS: GalleryPhoto[] = [
     title: 'Engineering 101 — Peer Mentorship & Workshop Session',
     category: 'Workshops',
     // IMAGE LOCATION: Replace gallery photo 1
-    imageUrl: 'https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=80',
+    imageUrl: '/Engineering-101.jpeg',
   },
   {
     id: 'g2',
     title: 'ACM DTC Hackathon — Team Prototyping & Build Night',
     category: 'Hackathons',
     // IMAGE LOCATION: Replace gallery photo 2
-    imageUrl: 'https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1200&q=80',
   },
   {
     id: 'g3',
     title: 'Industry Speaker Talk & Interactive Q&A',
     category: 'Guest Lectures',
     // IMAGE LOCATION: Replace gallery photo 3
-    imageUrl: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1200&q=80',
+    imageUrl: '/Industry Speaker Talk in Auditorium.png',
   },
   {
     id: 'g4',
