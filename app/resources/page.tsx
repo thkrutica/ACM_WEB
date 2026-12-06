@@ -86,7 +86,7 @@ export default async function ResourcesPage() {
          SECTION 1: HERO HEADER
          Curated resources to power your tech journey
          =================================================================== */}
-      <ScrollReveal className="section text-left max-w-4xl mx-auto space-y-4">
+      <ScrollReveal className="section text-center max-w-4xl mx-auto space-y-4">
         <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight">
           Curated resources to power your tech journey
         </h1>
