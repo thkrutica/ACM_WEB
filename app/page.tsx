@@ -172,7 +172,7 @@ export default async function HomePage() {
           <div className="w-full max-w-md rounded-2xl overflow-hidden border border-white/20 shadow-2xl bg-black/60 group">
             {/* IMAGE LOCATION: Replace student group photo URL below */}
             <img
-              src="/What is ACM.jpeg"
+              src=""
               alt="ACM DTC Student Members Group Photo"
               className="w-full h-80 object-cover group-hover:scale-105 transition-transform duration-500"
             />
